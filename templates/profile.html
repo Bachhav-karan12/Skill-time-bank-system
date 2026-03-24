@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}My Profile - Skill Time Bank{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-user"></i> My Profile</h1>
+    </div>
+
+    <div class="profile-layout">
+        <!-- PROFILE INFO CARD -->
+        <div class="profile-card">
+            <div class="profile-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <h2>{{ user.username }}</h2>
+            <p class="profile-email">{{ user.email }}</p>
+            <div class="profile-stats-inline">
+                <span><i class="fas fa-coins"></i> {{ user.credits }} credits</span>
+                <span><i class="fas fa-star"></i> {{ avg_rating }} rating</span>
+            </div>
+            <p class="profile-date">Member since {{ user.created_at.strftime('%B %Y') }}</p>
+        </div>
+
+        <!-- EDIT PROFILE FORM -->
+        <div class="profile-edit-card">
+            <h2><i class="fas fa-edit"></i> Edit Profile</h2>
+            <form method="POST" action="{{ url_for('profile') }}">
+                <div class="form-group">
+                    <label for="bio"><i class="fas fa-info-circle"></i> Bio</label>
+                    <textarea id="bio" name="bio" rows="3" placeholder="Tell others about yourself...">{{ user.bio }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="skills_offered"><i class="fas fa-chalkboard-teacher"></i> Skills I Can Teach</label>
+                    <input type="text" id="skills_offered" name="skills_offered"
+                           value="{{ user.skills_offered }}"
+                           placeholder="e.g. Python, Guitar, Cooking (comma-separated)">
+                    <small>Separate multiple skills with commas</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="skills_wanted"><i class="fas fa-graduation-cap"></i> Skills I Want to Learn</label>
+                    <input type="text" id="skills_wanted" name="skills_wanted"
+                           value="{{ user.skills_wanted }}"
+                           placeholder="e.g. Graphic Design, Spanish, Photography (comma-separated)">
+                    <small>Separate multiple skills with commas</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SKILLS DISPLAY -->
+    <div class="skills-display">
+        <div class="skills-section">
+            <h3><i class="fas fa-chalkboard-teacher"></i> Skills Offered</h3>
+            <div class="skill-tags">
+                {% for skill in user.get_skills_offered_list() %}
+                    <span class="skill-tag skill-offered">{{ skill }}</span>
+                {% else %}
+                    <p class="text-muted">No skills listed yet. Add some above!</p>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="skills-section">
+            <h3><i class="fas fa-graduation-cap"></i> Skills Wanted</h3>
+            <div class="skill-tags">
+                {% for skill in user.get_skills_wanted_list() %}
+                    <span class="skill-tag skill-wanted">{{ skill }}</span>
+                {% else %}
+                    <p class="text-muted">No skills listed yet. Add some above!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- RATINGS RECEIVED -->
+    {% if ratings %}
+    <div class="ratings-section">
+        <h2><i class="fas fa-star"></i> Ratings & Feedback</h2>
+        <div class="ratings-list">
+            {% for rating in ratings %}
+            <div class="rating-card">
+                <div class="rating-header">
+                    <span class="rating-stars">
+                        {% for i in range(rating.rating) %}★{% endfor %}{% for i in range(5 - rating.rating) %}☆{% endfor %}
+                    </span>
+                    <span class="rating-by">by {{ rating.rater.username }}</span>
+                </div>
+                {% if rating.feedback %}
+                    <p class="rating-feedback">"{{ rating.feedback }}"</p>
+                {% endif %}
+                <span class="rating-date">{{ rating.created_at.strftime('%b %d, %Y') }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

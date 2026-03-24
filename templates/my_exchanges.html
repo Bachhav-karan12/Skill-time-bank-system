@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}My Exchanges - Skill Time Bank{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-exchange-alt"></i> My Exchanges</h1>
+    </div>
+
+    <!-- TABS -->
+    <div class="tab-container">
+        <button class="tab-btn active" onclick="switchTab('received')">
+            <i class="fas fa-inbox"></i> Received ({{ received|length }})
+        </button>
+        <button class="tab-btn" onclick="switchTab('sent')">
+            <i class="fas fa-paper-plane"></i> Sent ({{ sent|length }})
+        </button>
+    </div>
+
+    <!-- RECEIVED REQUESTS -->
+    <div class="tab-content active" id="received-tab">
+        {% if received %}
+            <div class="exchange-list">
+                {% for exchange in received %}
+                <div class="exchange-card">
+                    <div class="exchange-info">
+                        <div class="exchange-header">
+                            <h3>{{ exchange.skill }}</h3>
+                            <span class="status-badge status-{{ exchange.status }}">{{ exchange.status }}</span>
+                        </div>
+                        <p>
+                            <i class="fas fa-user"></i> From: <strong>{{ exchange.requester.username }}</strong> |
+                            <i class="fas fa-clock"></i> {{ exchange.hours }} hour(s) |
+                            <i class="fas fa-calendar"></i> {{ exchange.created_at.strftime('%b %d, %Y') }}
+                        </p>
+                        {% if exchange.message %}
+                            <p class="exchange-message"><i class="fas fa-quote-left"></i> {{ exchange.message }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="exchange-actions">
+                        {% if exchange.status == 'pending' %}
+                            <a href="{{ url_for('accept_exchange', exchange_id=exchange.id) }}" class="btn btn-success btn-sm">
+                                <i class="fas fa-check"></i> Accept
+                            </a>
+                            <a href="{{ url_for('reject_exchange', exchange_id=exchange.id) }}" class="btn btn-danger btn-sm">
+                                <i class="fas fa-times"></i> Reject
+                            </a>
+                        {% elif exchange.status == 'accepted' %}
+                            <a href="{{ url_for('complete_exchange', exchange_id=exchange.id) }}" class="btn btn-primary btn-sm">
+                                <i class="fas fa-check-double"></i> Mark Complete
+                            </a>
+                            <a href="{{ url_for('chat', user_id=exchange.requester_id) }}" class="btn btn-outline btn-sm">
+                                <i class="fas fa-comment"></i> Chat
+                            </a>
+                        {% elif exchange.status == 'completed' %}
+                            <a href="{{ url_for('rate_exchange', exchange_id=exchange.id) }}" class="btn btn-outline btn-sm">
+                                <i class="fas fa-star"></i> Rate
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <p>No requests received yet.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- SENT REQUESTS -->
+    <div class="tab-content" id="sent-tab">
+        {% if sent %}
+            <div class="exchange-list">
+                {% for exchange in sent %}
+                <div class="exchange-card">
+                    <div class="exchange-info">
+                        <div class="exchange-header">
+                            <h3>{{ exchange.skill }}</h3>
+                            <span class="status-badge status-{{ exchange.status }}">{{ exchange.status }}</span>
+                        </div>
+                        <p>
+                            <i class="fas fa-user"></i> To: <strong>{{ exchange.provider.username }}</strong> |
+                            <i class="fas fa-clock"></i> {{ exchange.hours }} hour(s) |
+                            <i class="fas fa-calendar"></i> {{ exchange.created_at.strftime('%b %d, %Y') }}
+                        </p>
+                        {% if exchange.message %}
+                            <p class="exchange-message"><i class="fas fa-quote-left"></i> {{ exchange.message }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="exchange-actions">
+                        {% if exchange.status == 'accepted' %}
+                            <a href="{{ url_for('complete_exchange', exchange_id=exchange.id) }}" class="btn btn-primary btn-sm">
+                                <i class="fas fa-check-double"></i> Mark Complete
+                            </a>
+                            <a href="{{ url_for('chat', user_id=exchange.provider_id) }}" class="btn btn-outline btn-sm">
+                                <i class="fas fa-comment"></i> Chat
+                            </a>
+                        {% elif exchange.status == 'completed' %}
+                            <a href="{{ url_for('rate_exchange', exchange_id=exchange.id) }}" class="btn btn-outline btn-sm">
+                                <i class="fas fa-star"></i> Rate
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-paper-plane"></i>
+                <p>No requests sent yet. <a href="{{ url_for('browse') }}">Browse skills</a> to get started!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Skill Time Bank{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+        <p class="welcome-text">Welcome back, <strong>{{ current_user.username }}</strong>!</p>
+    </div>
+
+    <!-- STATS CARDS -->
+    <div class="stats-grid">
+        <div class="stat-card stat-credits">
+            <div class="stat-card-icon"><i class="fas fa-coins"></i></div>
+            <div class="stat-card-info">
+                <h3>{{ current_user.credits }}</h3>
+                <p>Time Credits</p>
+            </div>
+        </div>
+        <div class="stat-card stat-exchanges">
+            <div class="stat-card-icon"><i class="fas fa-exchange-alt"></i></div>
+            <div class="stat-card-info">
+                <h3>{{ completed }}</h3>
+                <p>Completed Exchanges</p>
+            </div>
+        </div>
+        <div class="stat-card stat-rating">
+            <div class="stat-card-icon"><i class="fas fa-star"></i></div>
+            <div class="stat-card-info">
+                <h3>{{ avg_rating }}</h3>
+                <p>Average Rating</p>
+            </div>
+        </div>
+        <div class="stat-card stat-pending">
+            <div class="stat-card-icon"><i class="fas fa-hourglass-half"></i></div>
+            <div class="stat-card-info">
+                <h3>{{ pending_requests }}</h3>
+                <p>Pending Requests</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions">
+        <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+        <div class="actions-grid">
+            <a href="{{ url_for('browse') }}" class="action-card">
+                <i class="fas fa-search"></i>
+                <span>Browse Skills</span>
+            </a>
+            <a href="{{ url_for('recommendations') }}" class="action-card">
+                <i class="fas fa-lightbulb"></i>
+                <span>Recommendations</span>
+            </a>
+            <a href="{{ url_for('my_exchanges') }}" class="action-card">
+                <i class="fas fa-exchange-alt"></i>
+                <span>My Exchanges</span>
+            </a>
+            <a href="{{ url_for('transactions') }}" class="action-card">
+                <i class="fas fa-receipt"></i>
+                <span>Transactions</span>
+            </a>
+            <a href="{{ url_for('messages') }}" class="action-card">
+                <i class="fas fa-comments"></i>
+                <span>Messages {% if unread_messages %}<span class="badge">{{ unread_messages }}</span>{% endif %}</span>
+            </a>
+            <a href="{{ url_for('profile') }}" class="action-card">
+                <i class="fas fa-user-edit"></i>
+                <span>Edit Profile</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- RECENT ACTIVITY -->
+    <div class="recent-activity">
+        <h2><i class="fas fa-history"></i> Recent Activity</h2>
+        {% if recent_exchanges %}
+            <div class="activity-list">
+                {% for exchange in recent_exchanges %}
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        {% if exchange.status == 'completed' %}
+                            <i class="fas fa-check-circle text-success"></i>
+                        {% elif exchange.status == 'accepted' %}
+                            <i class="fas fa-handshake text-info"></i>
+                        {% elif exchange.status == 'pending' %}
+                            <i class="fas fa-clock text-warning"></i>
+                        {% else %}
+                            <i class="fas fa-times-circle text-danger"></i>
+                        {% endif %}
+                    </div>
+                    <div class="activity-details">
+                        <p>
+                            <strong>{{ exchange.skill }}</strong>
+                            ({{ exchange.hours }} hr{{ 's' if exchange.hours != 1 }})
+                            —
+                            {% if exchange.requester_id == current_user.id %}
+                                You requested from <strong>{{ exchange.provider.username }}</strong>
+                            {% else %}
+                                <strong>{{ exchange.requester.username }}</strong> requested from you
+                            {% endif %}
+                        </p>
+                        <span class="status-badge status-{{ exchange.status }}">{{ exchange.status }}</span>
+                        <span class="activity-time">{{ exchange.created_at.strftime('%b %d, %Y') }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <p>No activity yet. Start by <a href="{{ url_for('browse') }}">browsing skills</a>!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

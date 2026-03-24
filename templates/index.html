@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Skill Time Bank - Exchange Skills, Not Money{% endblock %}
+
+{% block content %}
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+        <h1 class="hero-title">
+            Exchange <span class="gradient-text">Skills</span>,<br>
+            Not Money
+        </h1>
+        <p class="hero-subtitle">
+            Teach what you know, learn what you want. Our time-based credit system
+            makes skill sharing fair and accessible for everyone.
+        </p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-rocket"></i> Get Started Free
+            </a>
+            <a href="#how-it-works" class="btn btn-outline btn-lg">
+                <i class="fas fa-play-circle"></i> How It Works
+            </a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-number">{{ total_users }}</span>
+                <span class="stat-label">Users</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">{{ total_exchanges }}</span>
+                <span class="stat-label">Exchanges</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">{{ total_skills }}</span>
+                <span class="stat-label">Skills</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+        <p class="section-subtitle">It's as easy as 1-2-3</p>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-icon"><i class="fas fa-user-plus"></i></div>
+                <div class="step-number">01</div>
+                <h3>Create Profile</h3>
+                <p>Sign up and list the skills you can teach and the skills you want to learn.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon"><i class="fas fa-handshake"></i></div>
+                <div class="step-number">02</div>
+                <h3>Find & Connect</h3>
+                <p>Browse other users, find someone who offers what you need, and send a request.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon"><i class="fas fa-coins"></i></div>
+                <div class="step-number">03</div>
+                <h3>Exchange & Earn</h3>
+                <p>Teach for 1 hour = earn 1 credit. Use credits to learn new skills from others.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="section section-dark">
+    <div class="container">
+        <h2 class="section-title">Why Choose <span class="gradient-text">SkillTimeBank</span>?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                <h3>Time-Based Credits</h3>
+                <p>Fair and equal — everyone's time has equal value regardless of the skill.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-star"></i></div>
+                <h3>Ratings & Reviews</h3>
+                <p>Rate your experience and read reviews before choosing a skill partner.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                <h3>Smart Recommendations</h3>
+                <p>AI-powered suggestions match you with the perfect skill exchange partner.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                <h3>Built-in Chat</h3>
+                <p>Communicate with your exchange partner right within the platform.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Secure & Private</h3>
+                <p>Your data is encrypted and your privacy is our top priority.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Track Progress</h3>
+                <p>View your transaction history, earned credits, and activity dashboard.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="section cta-section">
+    <div class="container">
+        <div class="cta-card">
+            <h2>Ready to Start Exchanging Skills?</h2>
+            <p>Join our growing community and start learning something new today.</p>
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-arrow-right"></i> Join Now — It's Free
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

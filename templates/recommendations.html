@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Recommendations - Skill Time Bank{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-lightbulb"></i> Recommended For You</h1>
+        <p>Users who offer skills you want to learn</p>
+    </div>
+
+    {% if recommended %}
+        <div class="users-grid">
+            {% for rec in recommended %}
+            <div class="user-card recommended-card">
+                <div class="match-badge">
+                    <i class="fas fa-magic"></i> {{ rec.score }} skill match{{ 'es' if rec.score > 1 }}
+                </div>
+                <div class="user-card-header">
+                    <div class="user-avatar-small"><i class="fas fa-user-circle"></i></div>
+                    <div>
+                        <h3>{{ rec.user.username }}</h3>
+                        <span class="user-rating"><i class="fas fa-star"></i> {{ rec.avg_rating }}</span>
+                    </div>
+                </div>
+
+                {% if rec.user.bio %}
+                    <p class="user-bio">{{ rec.user.bio[:100] }}{% if rec.user.bio|length > 100 %}...{% endif %}</p>
+                {% endif %}
+
+                <div class="matching-skills">
+                    <p class="skills-label"><i class="fas fa-check-circle"></i> Matching Skills:</p>
+                    <div class="skill-tags">
+                        {% for skill in rec.matching_skills %}
+                            <span class="skill-tag skill-match">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="user-card-actions">
+                    <a href="{{ url_for('view_user', user_id=rec.user.id) }}" class="btn btn-outline btn-sm">
+                        <i class="fas fa-eye"></i> View
+                    </a>
+                    <a href="{{ url_for('request_exchange', provider_id=rec.user.id) }}" class="btn btn-primary btn-sm">
+                        <i class="fas fa-exchange-alt"></i> Request
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-lightbulb"></i>
+            <p>No recommendations yet. Make sure you've added skills you want to learn in your <a href="{{ url_for('profile') }}">profile</a>!</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

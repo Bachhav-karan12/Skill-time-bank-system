@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Transactions - Skill Time Bank{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-receipt"></i> Transaction History</h1>
+        <p>Your credit balance: <strong>{{ current_user.credits }}</strong> credits</p>
+    </div>
+
+    {% if transactions %}
+        <div class="transactions-list">
+            {% for txn in transactions %}
+            <div class="transaction-card {% if txn.to_user_id == current_user.id %}txn-credit{% else %}txn-debit{% endif %}">
+                <div class="txn-icon">
+                    {% if txn.to_user_id == current_user.id %}
+                        <i class="fas fa-arrow-down"></i>
+                    {% else %}
+                        <i class="fas fa-arrow-up"></i>
+                    {% endif %}
+                </div>
+                <div class="txn-details">
+                    <p class="txn-description">{{ txn.description }}</p>
+                    <span class="txn-date">{{ txn.created_at.strftime('%b %d, %Y at %I:%M %p') }}</span>
+                </div>
+                <div class="txn-amount">
+                    {% if txn.to_user_id == current_user.id %}
+                        <span class="amount-positive">+{{ txn.credits }}</span>
+                    {% else %}
+                        <span class="amount-negative">-{{ txn.credits }}</span>
+                    {% endif %}
+                    <span class="txn-label">credits</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-receipt"></i>
+            <p>No transactions yet. Complete a skill exchange to see your history!</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

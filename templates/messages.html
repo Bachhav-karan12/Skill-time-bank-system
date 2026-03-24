@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Messages - Skill Time Bank{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-comments"></i> Messages</h1>
+    </div>
+
+    {% if chat_users %}
+        <div class="conversations-list">
+            {% for chat in chat_users %}
+            <a href="{{ url_for('chat', user_id=chat.user.id) }}" class="conversation-card {% if chat.unread %}has-unread{% endif %}">
+                <div class="conv-avatar"><i class="fas fa-user-circle"></i></div>
+                <div class="conv-info">
+                    <div class="conv-header">
+                        <h3>{{ chat.user.username }}</h3>
+                        {% if chat.last_message %}
+                            <span class="conv-time">{{ chat.last_message.created_at.strftime('%b %d') }}</span>
+                        {% endif %}
+                    </div>
+                    {% if chat.last_message %}
+                        <p class="conv-preview">{{ chat.last_message.content[:80] }}{% if chat.last_message.content|length > 80 %}...{% endif %}</p>
+                    {% endif %}
+                </div>
+                {% if chat.unread %}
+                    <span class="unread-badge">{{ chat.unread }}</span>
+                {% endif %}
+            </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-comments"></i>
+            <p>No conversations yet. <a href="{{ url_for('browse') }}">Browse users</a> and start chatting!</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

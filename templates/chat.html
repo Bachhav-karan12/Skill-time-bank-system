@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Chat with {{ other_user.username }} - Skill Time Bank{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="chat-header-bar">
+        <a href="{{ url_for('messages') }}" class="btn btn-outline btn-sm"><i class="fas fa-arrow-left"></i> Back</a>
+        <h2><i class="fas fa-user-circle"></i> {{ other_user.username }}</h2>
+        <a href="{{ url_for('view_user', user_id=other_user.id) }}" class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> Profile</a>
+    </div>
+
+    <div class="chat-container" id="chatContainer">
+        {% if chat_messages %}
+            {% for msg in chat_messages %}
+            <div class="chat-message {% if msg.sender_id == current_user.id %}sent{% else %}received{% endif %}">
+                <div class="message-bubble">
+                    <p>{{ msg.content }}</p>
+                    <span class="message-time">{{ msg.created_at.strftime('%I:%M %p') }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="chat-empty">
+                <i class="fas fa-comment-dots"></i>
+                <p>Start the conversation!</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <form method="POST" class="chat-input-form" id="chatForm">
+        <input type="text" name="message" placeholder="Type your message..." required autocomplete="off" id="chatInput">
+        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i></button>
+    </form>
+</div>
+
+{% block scripts %}
+<script>
+    // Auto-scroll to bottom of chat
+    const chatContainer = document.getElementById('chatContainer');
+    if (chatContainer) {
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+</script>
+{% endblock %}
+{% endblock %}

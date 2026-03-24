@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel - Skill Time Bank{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-shield-alt"></i> Admin Panel</h1>
+    </div>
+
+    <!-- ADMIN STATS -->
+    <div class="stats-grid">
+        <div class="stat-card stat-credits">
+            <div class="stat-card-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-card-info">
+                <h3>{{ users|length }}</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+        <div class="stat-card stat-exchanges">
+            <div class="stat-card-icon"><i class="fas fa-exchange-alt"></i></div>
+            <div class="stat-card-info">
+                <h3>{{ exchanges|length }}</h3>
+                <p>Total Exchanges</p>
+            </div>
+        </div>
+        <div class="stat-card stat-rating">
+            <div class="stat-card-icon"><i class="fas fa-coins"></i></div>
+            <div class="stat-card-info">
+                <h3>{{ total_credits }}</h3>
+                <p>Total Credits</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- USER MANAGEMENT TABLE -->
+    <div class="admin-section">
+        <h2><i class="fas fa-users-cog"></i> User Management</h2>
+        <div class="table-responsive">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Credits</th>
+                        <th>Admin</th>
+                        <th>Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td><strong>{{ user.username }}</strong></td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.credits }}</td>
+                        <td>
+                            {% if user.is_admin %}
+                                <span class="badge badge-admin">Admin</span>
+                            {% else %}
+                                <span class="badge badge-user">User</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ user.created_at.strftime('%b %d, %Y') }}</td>
+                        <td class="action-buttons">
+                            <a href="{{ url_for('toggle_admin', user_id=user.id) }}" class="btn btn-outline btn-xs"
+                               title="Toggle admin status">
+                                <i class="fas fa-user-shield"></i>
+                            </a>
+                            {% if user.id != current_user.id %}
+                            <a href="{{ url_for('delete_user', user_id=user.id) }}" class="btn btn-danger btn-xs"
+                               onclick="return confirm('Are you sure you want to delete {{ user.username }}?')"
+                               title="Delete user">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- RECENT EXCHANGES -->
+    <div class="admin-section">
+        <h2><i class="fas fa-history"></i> Recent Exchanges</h2>
+        <div class="table-responsive">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Requester</th>
+                        <th>Provider</th>
+                        <th>Skill</th>
+                        <th>Hours</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for exchange in exchanges[-20:] %}
+                    <tr>
+                        <td>{{ exchange.id }}</td>
+                        <td>{{ exchange.requester.username }}</td>
+                        <td>{{ exchange.provider.username }}</td>
+                        <td>{{ exchange.skill }}</td>
+                        <td>{{ exchange.hours }}</td>
+                        <td><span class="status-badge status-{{ exchange.status }}">{{ exchange.status }}</span></td>
+                        <td>{{ exchange.created_at.strftime('%b %d, %Y') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

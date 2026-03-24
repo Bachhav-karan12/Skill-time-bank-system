@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Request Exchange - Skill Time Bank{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-exchange-alt"></i> Request Skill Exchange</h1>
+        <p>Request a session with <strong>{{ provider.username }}</strong></p>
+    </div>
+
+    <div class="exchange-form-layout">
+        <!-- Provider info -->
+        <div class="provider-info-card">
+            <div class="profile-avatar"><i class="fas fa-user-circle"></i></div>
+            <h3>{{ provider.username }}</h3>
+            {% if provider.bio %}
+                <p>{{ provider.bio }}</p>
+            {% endif %}
+            <div class="skills-section">
+                <h4>Can Teach:</h4>
+                <div class="skill-tags">
+                    {% for skill in provider.get_skills_offered_list() %}
+                        <span class="skill-tag skill-offered">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Request form -->
+        <div class="exchange-form-card">
+            <form method="POST">
+                <div class="form-group">
+                    <label for="skill"><i class="fas fa-book"></i> Select Skill</label>
+                    <select name="skill" id="skill" required>
+                        <option value="">Choose a skill...</option>
+                        {% for skill in provider.get_skills_offered_list() %}
+                            <option value="{{ skill }}">{{ skill }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="hours"><i class="fas fa-clock"></i> Hours (1 hour = 1 credit)</label>
+                    <input type="number" id="hours" name="hours" min="0.5" max="10" step="0.5" value="1" required>
+                    <small>You have <strong>{{ current_user.credits }}</strong> credits available</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="message"><i class="fas fa-comment"></i> Message (optional)</label>
+                    <textarea id="message" name="message" rows="3"
+                              placeholder="Introduce yourself and explain what you'd like to learn..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-paper-plane"></i> Send Request
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
